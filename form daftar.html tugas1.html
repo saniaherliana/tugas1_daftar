@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>from daftar dengan css</title>
+</head>
+
+<style>
+    .from-container {
+        width: 300px;
+        margin: 0 auto;
+    }
+
+    .from-group {
+        margin-bottom: 15px;
+    }
+
+    .from-label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .from-input {
+        width: 100%;
+        padding: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .from-button {
+        background-color: lightpink;
+        color: palevioletred;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+
+    .from-button:hover {
+        background-color: pink;
+    }
+</style>
+<body>
+    <div class="from-container">
+        <form id="registrationForm">
+            <div class="from-group">
+                <label for="name" class="from-label">Name:</label>
+                <input type="text" id="name" name="name" class="from-input" required minlength="3" maxlength="50" pattern="[A-Za-z/s]+" title="name should contain only letters and space (3-50charaters)">
+            </div>
+
+            <div class="from-group">
+                <label for="email" class="from-label">Email:</label>
+                <input type="email" id="email" name="email" class="from-input" required>
+            </div>
+
+            <div class="from-group">
+                <label for="dob" class="from-label">Tanggal lahir:</label>
+                <input type="date" id="dob" name="dob" class="from-input" required>
+            </div>
+
+            <div class="from-group">
+                <label for="from-label">Jenis Kelamin:</label>
+                <label><input type="radio" name="gender" value="laki-laki" required>Laki-Laki</label><br>
+                <label><input type="radio" name="gender" value="perempuan" >Perempuan</label>
+            </div>
+
+            <div class="from-group">
+                <label class="from-label">Hobi:</label>
+                <label><input type="checkbox" name="hobby" value="memasak">Memasak</label><br>
+                <label><input type="checkbox" name="hobby" value="menari">Menari</label><br>
+                <label><input type="checkbox" name="hobby" value="musik">Musik</label>
+            </div>
+
+            <div class="from-group">
+                <label for="message" class="from-label">Message:</label>
+                <textarea name="Message" id="message" class="from-input" rows="4" required minlength="10" maxlength="500" title="message must be between 10 and 500 character"></textarea>
+            </div>
+
+            <button type="submit" class="from-button">submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function (e) {
+            e.preventDefault(); 
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const dob = document.getElementById('dob').value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value;
+            const hobbies = Array.from(document.querySelectorAll('input[name="hobby"]:checked')).map(h => h.value);
+            const message = document.getElementById('message').value;
+
+            const result =`data yang massukan:\n
+                           Nama: ${name}
+                           Email: ${email}
+                           Tanggal Lahir: ${dob}
+                           Jenis Kelamin: ${gender}
+                           Hobi: ${hobbies.join(',')}
+                           Pesan: ${message}`;
+
+            alert(result); 
+        });
+    </script>
+</body>
+</html>
